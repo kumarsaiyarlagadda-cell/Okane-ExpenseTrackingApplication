@@ -1,0 +1,42 @@
+
+# Frontend dependencies and build files
+**/node_modules/
+**/dist/
+
+# Environment variables and secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Spring Boot build output
+**/target/
+
+# IDE-generated files
+**/.metadata/
+**/.settings/
+**/.classpath
+**/.project
+
+# Python generated files
+**/__pycache__/
+**/venv/
+**/.venv/
+
+# Logs
+*.log
+# Eclipse / Spring Tools workspace
+**/.metadata/
+**/.settings/
+**/.recommenders/
+*.log
+*.zip
+
+# Build and dependencies
+node_modules/
+target/
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
