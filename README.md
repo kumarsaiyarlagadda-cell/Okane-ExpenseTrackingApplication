@@ -116,7 +116,6 @@ Review `migration.sql` before applying it manually. Hibernate schema update is a
 
 ### 7. Application Logo
 ![Application Logo](docs/screenshots/Logo.png)
-
 ## Application Demo
 
 See the application demo included in the repository.
