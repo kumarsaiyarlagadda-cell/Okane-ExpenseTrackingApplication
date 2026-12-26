@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Okane — Demo Film</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f0e8;--ink:#1b1a1f;--mut:#8f8c95;--pur:#9b8ae6;--grn:#4a7c59;--line:#ece8e0;--red:#c4524a;--gold:#c79a2c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0c0c10}}
+:root[data-theme="dark"]{--page:#0c0c10}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;height:100%;background:var(--page,#e6e2d9);font-family:Poppins,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden}
+#wrap{width:100%;max-width:1280px;aspect-ratio:16/9;position:relative;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px #0003;max-height:calc(100% - 60px)}
+#stage{width:1280px;height:720px;position:absolute;left:0;top:0;transform-origin:0 0;color:var(--ink);overflow:hidden;background-color:var(--bg);background-image:linear-gradient(#0000000b 1px,transparent 1px),linear-gradient(90deg,#0000000b 1px,transparent 1px);background-size:46px 46px}
+.serif{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.02em}
+#sc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .35s}
+.card,.k,.ac,.comp,.prog,.win{background:#fffffff2;border:1px solid #0000000d;box-shadow:0 14px 44px #3a2f1a14}
+/* s1 */
+.tgl{position:relative;display:flex;background:#fff;border-radius:99px;padding:6px;box-shadow:0 14px 40px #0002;font-size:24px;font-weight:500;animation:up .8s both}
+.tgl span{position:relative;z-index:1;padding:14px 38px;color:#999;transition:color .4s}.tgl span.on{color:var(--ink)}
+.tgl.r #t1{color:#999}.tgl.r #t2{color:#fff}
+.tgl i{position:absolute;left:6px;top:6px;bottom:6px;width:calc(50% - 6px);border-radius:99px;background:#ece9e2;transition:all .6s cubic-bezier(.6,0,.2,1)}
+.tgl.r i{left:50%;background:var(--pur)}
+.brand{display:flex;align-items:center;gap:20px;animation:zin 1.2s cubic-bezier(.2,1,.3,1) both}.brand span{font-size:72px}.brand h1{font-size:120px;margin:0}
+/* s2 */
+.w2{text-align:center}.w2 h2{font-size:44px;margin:0 0 34px;animation:up .8s both}
+.g3{display:grid;grid-template-columns:repeat(3,250px);gap:16px}
+.ac{border-radius:16px;padding:20px 22px;font-size:18px;display:flex;gap:14px;align-items:center;text-align:left;animation:pop .6s both;transition:transform .25s,box-shadow .25s}
+.ac b{width:40px;height:40px;border-radius:10px;background:#f0edfb;color:var(--pur);display:grid;place-items:center;font-size:20px}.ac.hov{transform:translateY(-6px) scale(1.04);box-shadow:0 22px 50px #9b8ae644}
+/* s3 */
+.comp{width:760px;border-radius:26px;padding:26px 30px;animation:pop .7s both}.txt{font-size:26px;min-height:110px;line-height:1.4}.txt:after{content:"";display:inline-block;width:2px;height:28px;background:var(--pur);vertical-align:middle;margin-left:3px;animation:bl 1s steps(1) infinite}
+.crow{display:flex;gap:10px;align-items:center}.chip2{font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px 14px;color:#666}
+.go{margin-left:auto;background:var(--pur);color:#fff;border-radius:12px;padding:14px 28px;font-size:18px;font-weight:600;box-shadow:0 10px 26px #9b8ae666}
+/* s4 */
+.prog{width:430px;border-radius:22px;padding:22px 26px;animation:pop .6s both}.ph{font-weight:600;margin-bottom:12px;font-size:17px}
+.pi{display:flex;gap:14px;align-items:center;padding:11px 0;font-size:18px;color:#777}.pi u{width:28px;height:28px;border-radius:50%;border:1.5px solid #cfcad8;display:grid;place-items:center;font-size:13px;text-decoration:none;transition:all .3s}
+.pi.act{color:var(--ink)}.pi.act u{border-color:var(--pur);color:var(--pur);animation:pulse 1s infinite}
+.pi.done u{background:var(--pur);border-color:var(--pur);font-size:0}.pi.done u:after{content:"✓";font-size:14px;color:#fff}.pi.done span{text-decoration:line-through;color:#aaa}
+/* app window */
+.win{width:1080px;height:610px;border-radius:22px;overflow:hidden;animation:zin 1s cubic-bezier(.2,1,.3,1) both}
+.wt{height:62px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 26px}.lg{margin-right:auto;font-size:22px;font-weight:500}
+.b{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:13px;font-weight:600;background:#fff}.b.p{background:var(--pur);color:#fff;border-color:var(--pur)}.b.g{background:var(--grn);color:#fff;border-color:var(--grn)}
+.wtabs{display:flex;justify-content:center;gap:4px;height:42px;border-bottom:1px solid var(--line);font-size:13px;color:#777}.wtabs span{padding:0 14px;display:flex;align-items:center;border-bottom:3px solid transparent;text-transform:capitalize}.wtabs span.on{color:var(--pur);border-color:var(--pur);font-weight:600;background:#f7f5ff}
+#wb{padding:16px 28px;height:506px;overflow:hidden;background:#f8f6f1}#wb h4{font-size:30px;margin:0 0 12px}
+.kg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.two{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:14px}
+.k{border-radius:16px;padding:16px 18px}.k small{font-size:10px;letter-spacing:.1em;color:var(--mut);font-weight:600}.kv{font-size:34px;margin-top:4px}
+.rr{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.rr em{display:block;font-style:normal;font-size:11px;color:var(--mut)}.pl{color:var(--grn)}
+.rr.new{animation:nw 1.6s both}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:11px 8px;text-align:left;border-top:1px solid var(--line)}th{font-size:10px;color:var(--mut);letter-spacing:.1em;border:0}
+.tag{font-size:10px;font-weight:600;background:#f4f3f1;border:1px solid var(--line);border-radius:99px;padding:3px 9px}
+.bar{height:10px;border-radius:9px;background:#eeedf3;overflow:hidden;margin:7px 0}.bar i{display:block;height:100%;width:0;transition:width 1.5s cubic-bezier(.2,1,.3,1);background:linear-gradient(90deg,var(--pur),#cabef7,var(--pur));background-size:200% 100%;animation:sh 2s linear infinite}
+.rw{display:flex;justify-content:space-between;font-size:14px}.bi{margin:10px 0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal div{height:58px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:5px 8px;font-size:12px;position:relative;animation:pop .5s both}.cal b{position:absolute;bottom:5px;left:8px;font-size:10px;color:var(--red)}
+.dr{stroke-dasharray:900;stroke-dashoffset:900;animation:dr 2s .3s forwards}
+.rise rect{transform-box:fill-box;transform-origin:50% 100%;animation:gr .9s cubic-bezier(.2,1.2,.4,1) both}.rise rect:nth-child(even){animation-delay:.3s}
+.fade{animation:fi .5s both}.fade .k,.fade .bi,.fade .rr:not(.new),.fade tr{animation:pop .55s both}.fade .k:nth-child(2){animation-delay:.1s}.fade .k:nth-child(3){animation-delay:.2s}.fade .k:nth-child(4){animation-delay:.3s}
+/* misc */
+.bubble{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);background:#fff;border-radius:14px;padding:14px 26px;font-size:20px;box-shadow:0 12px 36px #0002;animation:up .6s both;z-index:5}
+.end{text-align:center;animation:fi 1s both}.end h1{font-size:76px;line-height:1.05;margin:20px 0 32px}.badge{font-style:normal;font-size:12px;letter-spacing:.1em;border:1px solid #0002;border-radius:9px;padding:6px 14px;background:#fff8}
+.cta{display:inline-block;background:var(--pur);color:#fff;border-radius:99px;padding:20px 42px;font-size:22px;font-weight:600;box-shadow:0 16px 40px #9b8ae680}
+#toast{position:absolute;right:-340px;top:120px;z-index:9;background:var(--grn);color:#fff;border-radius:14px;padding:14px 22px;font-weight:600;transition:right .5s cubic-bezier(.2,1.2,.4,1)}#toast.on{right:90px}
+#cur{position:absolute;left:0;top:0;width:38px;z-index:20;pointer-events:none;filter:drop-shadow(0 4px 6px #0004);transition:transform .8s cubic-bezier(.65,0,.25,1)}.sq path{transform-origin:5px 3px;transform:scale(.78)}
+#rip{position:absolute;width:56px;height:56px;margin:-28px;border-radius:50%;border:3px solid var(--pur);opacity:0;z-index:19;pointer-events:none}#rip.go{animation:rp .6s ease-out}
+.press{transform:scale(.94)!important;transition:transform .15s}
+#ov{position:absolute;inset:0;z-index:30;background:#f4f0e8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+#ov h1{font-size:64px;margin:0}.play{border:0;font-family:inherit;cursor:pointer;background:var(--ink);color:#fff;border-radius:99px;padding:16px 34px;font-size:18px;font-weight:600}
+#pgw{position:absolute;left:0;right:0;bottom:0;height:5px;background:#0001;z-index:25}#pg{height:100%;width:0;background:var(--pur);transition:width 1s linear}
+.cf{position:absolute;top:-20px;width:10px;height:14px;z-index:15;border-radius:2px;animation:fall 2.8s ease-in forwards}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.93)}}@keyframes fi{from{opacity:0}}
+@keyframes zin{from{opacity:0;transform:scale(.86)}}@keyframes bl{50%{opacity:0}}@keyframes dr{to{stroke-dashoffset:0}}@keyframes gr{from{transform:scaleY(0)}}
+@keyframes sh{to{background-position:-200% 0}}@keyframes pulse{50%{box-shadow:0 0 0 8px #9b8ae633}}@keyframes rp{from{opacity:1;transform:scale(.2)}to{opacity:0;transform:scale(1.5)}}
+@keyframes nw{0%{opacity:0;transform:translateX(-40px);background:#9b8ae644}60%{background:#9b8ae633}to{background:transparent}}
+@keyframes fall{to{transform:translate(var(--dx),780px) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+#mu{position:absolute;top:12px;right:12px;z-index:26;border:0;border-radius:99px;padding:8px 14px;font:600 12px Poppins,sans-serif;background:#fffc;color:#16161f;cursor:pointer;box-shadow:0 4px 14px #0002}
+</style></head><body>
+<div id="wrap"><button id="mu">♪ Music on</button><div id="stage"><div id="sc"></div><div id="toast">✓ Report exported</div><div id="rip"></div>
+<svg id="cur" viewBox="0 0 24 24" style="transform:translate(900px,560px)"><path d="M3 2l7 19 3-8 8-3z" fill="#16161f" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div id="pgw"><div id="pg"></div></div>
+<div id="ov"><h1 class="serif">Okane</h1><button class="play" id="go">▶ Play demo</button></div></div></div>
+<script>
+const $=s=>document.querySelector(s),stage=$('#stage'),sc=$('#sc'),cur=$('#cur');let S=1,tok=0;
+const sleep=ms=>{const t=tok;return new Promise((r,j)=>setTimeout(()=>t==tok?r():j('x'),ms))};
+const fit=()=>{S=$('#wrap').clientWidth/1280;stage.style.transform=`scale(${S})`};fit();addEventListener('resize',fit);
+const el=t=>typeof t=='string'?$(t):t,px=e=>{const r=e.getBoundingClientRect(),s=stage.getBoundingClientRect();return[(r.left+r.width/2-s.left)/S,(r.top+r.height/2-s.top)/S]};
+async function mv(t,ms=900,dx=0,dy=0){const[x,y]=px(el(t));cur.style.transform=`translate(${x+dx-4}px,${y+dy-3}px)`;await sleep(ms)}
+async function click(t){await mv(t,850);const e=el(t),[x,y]=px(e),r=$('#rip');r.style.left=x+'px';r.style.top=y+'px';r.classList.remove('go');void r.offsetWidth;r.classList.add('go');e.classList.add('press');cur.classList.add('sq');await sleep(300);e.classList.remove('press');cur.classList.remove('sq')}
+async function type(t,s){const e=el(t);e.textContent='';for(const c of s){e.textContent+=c;await sleep(65)}}
+async function show(h){sc.style.opacity=0;await sleep(380);sc.innerHTML=h;sc.style.opacity=1;await sleep(50)}
+function cnt(e,a,b,dec,suf){const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1100),v=a+(b-a)*(1-Math.pow(1-k,3));e.textContent='₹'+(dec?v.toFixed(dec):Math.round(v))+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+function confetti(){for(let i=0;i<70;i++){const s=document.createElement('i');s.className='cf';s.style.cssText=`left:${Math.random()*1280}px;background:hsl(${Math.random()*360},75%,68%);animation-delay:${Math.random()*.7}s;--dx:${Math.random()*240-120}px`;stage.appendChild(s);setTimeout(()=>s.remove(),3800)}}
+const KP=[['TOTAL BALANCE','₹82.3k','#5d7fa8'],['TOTAL INCOME','₹0','#4a7c59'],['TOTAL EXPENSES','₹200','#c79a2c'],['NET SAVINGS','₹-200','#c4524a']];
+const rows=[['donut','Food & Dining','-₹200.00'],['oreo shake','Food & Dining','-₹80.00'],['clothes','Shopping','-₹2,000.00'],['pocket money','Other Income','+₹1,500.00']];
+const row=(r,c='')=>`<div class="rr ${c}"><span><b>${r[0]}</b><em>${r[1]}</em></span><b class="${r[2][0]=='+'?'pl':''}">${r[2]}</b></div>`;
+const bi=(n,s,w)=>`<div class="bi"><div class="rw"><b>${n}</b><span>${s}</span></div><div class="bar"><i data-w="${w}"></i></div></div>`;
+const ring=a=>`<svg viewBox="0 0 120 120" width="170"><g fill="none" stroke-width="16" transform="rotate(-90 60 60)"><circle cx="60" cy="60" r="44" stroke="#eeedf3"/>${a.map(([v,c,o])=>`<circle cx="60" cy="60" r="44" stroke="${c}" stroke-dasharray="${v*2.76} 276" stroke-dashoffset="${-o*2.76}"/>`).join('')}</g></svg>`;
+const TABS=['overview','transactions','analytics','calendar','goals','budgets','recurring'];
+const B={overview:()=>`<div class="kg" id="kg">${KP.map(k=>`<div class="k"><small>${k[0]}</small><div class="kv serif" style="color:${k[2]}">${k[1]}</div></div>`).join('')}</div><div class="two"><div class="k"><small>MONTHLY SPENDING — 2026</small><svg viewBox="0 0 400 120" width="100%"><path class="dr" d="M0 110 C120 110 150 110 200 20 C250 110 320 110 400 110" fill="#9b8ae622" stroke="#8a7a5a" stroke-width="3"/></svg></div><div class="k"><small>RECENT</small><div id="rl">${rows.slice(0,3).map(r=>row(r)).join('')}</div></div></div>`,
+transactions:()=>`<div class="k"><table><tr><th>TITLE</th><th>CATEGORY</th><th>TYPE</th><th>PAYMENT</th><th>AMOUNT</th></tr>${[['chai','Food & Dining','EXPENSE','-₹30.00'],...rows.map(r=>[r[0],r[1],r[2][0]=='+'?'INCOME':'EXPENSE',r[2]])].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="tag">${r[2]}</span></td><td><span class="tag">UPI</span></td><td><b>${r[3]}</b></td></tr>`).join('')}</table></div>`,
+analytics:()=>`<div class="two"><div class="k"><small>INCOME VS EXPENSES</small><svg class="rise" viewBox="0 0 400 230" width="100%">${[40,90,60,150,110,70].map((h,i)=>`<rect x="${14+i*64}" y="${220-h}" width="22" height="${h}" rx="6" fill="#9b8ae6"/><rect x="${38+i*64}" y="${220-h*.6}" width="22" height="${h*.6}" rx="6" fill="#c79a2c"/>`).join('')}</svg></div><div class="k" style="text-align:center"><small>TOP CATEGORIES</small><div style="margin-top:20px">${ring([[72,'#9b8ae6',0],[20,'#c79a2c',72],[8,'#4a7c59',92]])}</div></div></div>`,
+calendar:()=>`<div class="cal">${Array.from({length:28},(_,i)=>`<div style="animation-delay:${i*25}ms">${i+1}${[1,25,26,29].includes(i+1)?'<b>-₹'+(i==25?'2.2k':'200')+'</b>':''}</div>`).join('')}</div>`,
+goals:()=>`<div class="k">${bi('New laptop','₹60,000',65)}${bi('Goa trip','₹25,000',40)}${bi('Emergency fund','₹1,00,000',82)}</div>`,
+budgets:()=>`<div class="k">${bi('Food & Dining','₹3,000',55)}${bi('Shopping','₹4,000',50)}${bi('Travel','₹2,000',15)}</div>`,
+recurring:()=>`<div class="k">${[['Rent','Monthly · 1st','-₹6,000'],['Netflix','Monthly · 12th','-₹199'],['Pocket money','Monthly · 27th','+₹1,500']].map(r=>row([r[0],r[1],r[2]])).join('')}</div>`};
+async function tab(n){await click('#w-'+n);document.querySelectorAll('.wtabs span').forEach(t=>t.classList.toggle('on',t.id=='w-'+n));$('#wb').innerHTML=`<div class="fade"><h4 class="serif">${n=='overview'?'Financial Overview':n[0].toUpperCase()+n.slice(1)}</h4>${B[n]()}</div>`;
+ if(n=='overview')document.querySelectorAll('.kv').forEach(e=>{const m=e.textContent.match(/^₹(-?[\d.]+)(k?)$/);cnt(e,0,parseFloat(m[1]),m[2]?1:0,m[2])});await sleep(60);document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%')}
+const win=`<div class="win"><div class="wt"><b class="lg">&#x1F574;&#xFE0E; Okane</b><span class="b p">＋ Add Expense</span><span class="b g">Add Income</span><span class="b" id="exp">⤓ Export</span></div><div class="wtabs">${TABS.map(t=>`<span id="w-${t}">${t}</span>`).join('')}</div><div id="wb"></div></div>`;
+const P=n=>$('#pg').style.width=n/8*100+'%';
+let ac=null,mg=null,mute=false,vol=.6;
+function stopMusic(){try{ac&&ac.close()}catch(e){}ac=mg=null}
+function music(){stopMusic();const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=new AC();mg=ac.createGain();mg.gain.value=0;mg.connect(ac.destination);
+ const dl=ac.createDelay(1),fb=ac.createGain(),wet=ac.createGain();dl.delayTime.value=.43;fb.gain.value=.4;wet.gain.value=.35;dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(mg);
+ const t0=ac.currentTime+.15,bt=60/84,bar=bt*4,N=22,F=n=>440*Math.pow(2,(n-69)/12);
+ const nt=(m,t,d,ty,v,a,send)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=F(m);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(mg);if(send)g.connect(dl);o.start(t);o.stop(t+d+.1)};
+ const CH=[[48,60,64,67,71],[45,57,60,64,67],[41,57,60,64,69],[43,55,59,62,64]],AR=[1,2,3,4,3,2,3,4];
+ const nb=ac.createBuffer(1,ac.sampleRate*.1,ac.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ for(let b=0;b<N;b++){const c=CH[b%4],t=t0+b*bar;
+  c.forEach((m,i)=>{nt(m,t,bar*1.1,'sine',.04,.9,false);nt(m+.08,t,bar*1.1,'triangle',.018,1.1,false)});
+  for(let i=0;i<8;i++)if(b<N-1||i<2)nt(c[AR[i]]+12,t+i*bt/2,1.1,'triangle',.05+(i%2?0:.02),.01,true);
+  if(b>=2&&b<N-1)[0,2].forEach(k=>{nt(c[0]-12,t+k*bt,bt*1.8,'sine',.16,.02,false);const o=ac.createOscillator(),g=ac.createGain(),s=t+k*bt;o.frequency.setValueAtTime(130,s);o.frequency.exponentialRampToValueAtTime(42,s+.14);g.gain.setValueAtTime(.3,s);g.gain.exponentialRampToValueAtTime(.001,s+.25);o.connect(g);g.connect(mg);o.start(s);o.stop(s+.3)});
+  if(b>=4&&b<N-1)for(let i=0;i<8;i++){if(i%2==0)continue;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),x=t+i*bt/2;s.buffer=nb;f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(.035,x);g.gain.exponentialRampToValueAtTime(.0005,x+.06);s.connect(f);f.connect(g);g.connect(mg);s.start(x)}}
+ const end=t0+N*bar;mg.gain.setValueAtTime(0,ac.currentTime);mg.gain.linearRampToValueAtTime(mute?0:vol,t0+3);mg.gain.setValueAtTime(mute?0:vol,end-4);mg.gain.linearRampToValueAtTime(0,end)}
+$('#mu').onclick=e=>{mute=!mute;e.target.textContent=mute?'♪ Music off':'♪ Music on';if(mg)mg.gain.setTargetAtTime(mute?0:vol,ac.currentTime,.2)};
+const SCN=[
+async()=>{await show(`<div class="tgl" id="tg"><i></i><span id="t1" class="on">Spreadsheet</span><span id="t2">Okane</span></div>`);await sleep(900);await mv('#t1',700);await click('#t2');$('#tg').classList.add('r');await sleep(1000);await show(`<div class="brand"><span>&#x1F574;&#xFE0E;</span><h1 class="serif">Okane</h1></div>`);await sleep(1700)},
+async()=>{await show(`<div class="w2"><h2 class="serif">Let’s get your money in order</h2><div class="g3">${['Add an expense','Log your income','Set a budget','Plan a goal','Schedule a bill','Export a report'].map((a,i)=>`<div class="ac" id="a${i}" style="animation-delay:${.3+i*.09}s"><b>${'＋↗◎↻⤓▦'[i]}</b>${a}</div>`).join('')}</div></div>`);await sleep(1500);for(const i of [4,2,1]){await mv('#a'+i,700);$('#a'+i).classList.add('hov');await sleep(400);$('#a'+i).classList.remove('hov')}await mv('#a0',700);$('#a0').classList.add('hov');await click('#a0')},
+async()=>{await show(`<div class="comp"><div class="txt" id="tx"></div><div class="crow"><span class="chip2">▣ UPI</span><span class="chip2">Food &amp; Dining</span><span class="go" id="go2">Add &nbsp;→</span></div></div>`);await sleep(600);await mv('#tx',700,120,20);await type('#tx','chai · ₹30 · paid with UPI');await sleep(500);await click('#go2');await sleep(300)},
+async()=>{await show(`<div class="prog"><div class="ph">Progress</div>${['Reading your entry','Picking a category','Syncing everywhere','Updating your dashboard'].map((t,i)=>`<div class="pi" id="p${i}"><u>${i+1}</u><span>${t}</span></div>`).join('')}</div>`);await mv('.prog',700,150,40);for(let i=0;i<4;i++){$('#p'+i).classList.add('act');await sleep(950);$('#p'+i).classList.replace('act','done')}await sleep(500)},
+async()=>{await show(win);await sleep(500);await tab('overview');await sleep(1200);await mv('#kg',900,-200,10);await mv('#kg',900,200,10);await mv('#rl',900,0,-20);$('#rl').insertAdjacentHTML('afterbegin',row(['chai','Food & Dining','-₹30.00'],'new'));const k=document.querySelectorAll('.kv');cnt(k[2],200,230,0,'');cnt(k[3],-200,-230,0,'');await sleep(2200)},
+async()=>{for(const n of TABS.slice(1)){await tab(n);await mv('#wb',900,(Math.random()-.5)*300,(Math.random()-.3)*120);await sleep(700)}},
+async()=>{await tab('overview');await sleep(600);sc.insertAdjacentHTML('beforeend','<div class="bubble">actually, one more thing</div>');await sleep(1700);await click('#exp');$('#toast').classList.add('on');await sleep(2200);$('#toast').classList.remove('on')},
+async()=>{await show(`<div class="end"><i class="badge">FREE · NO CREDIT CARD</i><h1 class="serif">Fast, private, realtime<br>financial clarity</h1><span class="cta" id="cta">Register for free →</span></div>`);await sleep(1600);await click('#cta');confetti();await sleep(2600)}];
+async function play(){const my=++tok;music();$('#ov').style.display='none';sc.innerHTML='';cur.style.transform='translate(900px,560px)';$('#pg').style.width=0;
+ try{for(let i=0;i<SCN.length;i++){P(i+1);await SCN[i]()}await sleep(400);$('#ov').style.display='flex';$('#ov h1').textContent='What will you try next?';$('#go').textContent='↺ Watch again'}catch(e){if(e!=='x')console.error(e)}}
+$('#go').onclick=play;
+</script></body></html>

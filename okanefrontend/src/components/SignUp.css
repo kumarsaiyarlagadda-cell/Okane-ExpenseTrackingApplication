@@ -1,0 +1,324 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:var(--font-inter, "Inter", sans-serif);
+}
+
+/* ================= HOME ICON ================= */
+
+.home-btn-auth {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    text-decoration: none;
+    color: #666;
+    transition: all 0.3s ease;
+    z-index: 100;
+    cursor: pointer;
+}
+
+.home-btn-auth:hover {
+    color: #786a56;
+    transform: scale(1.15);
+}
+
+.home-btn-auth span {
+    display: none;
+}
+
+/* ================= PAGE ================= */
+
+.signup-page{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#f8f5ef;
+}
+
+/* ================= LEFT ================= */
+
+.signup-left{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:70px 90px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:55px;
+}
+
+.brand img{
+    width:52px;
+}
+
+.brand h2{
+    font-size:38px;
+    font-weight:700;
+    color:#111;
+}
+
+.signup-left h1{
+    font-size:60px;
+    line-height:1.15;
+    color:#111;
+    margin-bottom:22px;
+}
+
+.signup-left p{
+    max-width:520px;
+    font-size:20px;
+    color:#666;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+/* Remove the fixed height illustration - carousel handles its own size */
+
+/* ================= RIGHT ================= */
+
+.signup-right{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+.signup-card{
+    width:100%;
+    max-width:460px;
+    background:#fff;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+.signup-card h2{
+    font-size:36px;
+    color:#111;
+    margin-bottom:10px;
+}
+
+.signup-card p{
+    color:#666;
+    margin-bottom:28px;
+}
+
+/* ================= FORM ================= */
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:14px;
+}
+
+.input-group label{
+    font-size:15px;
+    font-weight:500;
+    color:#222;
+    margin-bottom:8px;
+}
+
+.input-group input{
+    padding:15px 18px;
+    border:1px solid #ddd;
+    border-radius:14px;
+    font-size:16px;
+    outline:none;
+    transition:.3s;
+}
+
+.input-group input:focus{
+    border-color:#786a56;
+}
+
+/* ================= BUTTON ================= */
+
+.signup-btn{
+    width:100%;
+    padding:16px;
+    margin-top:12px;
+
+    border:none;
+    border-radius:50px;
+
+    background:#111;
+    color:white;
+
+    font-size:17px;
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.signup-btn:hover{
+    background:#786a56;
+    color:#111;
+}
+
+/* ================= DIVIDER ================= */
+
+.divider{
+    margin:20px 0;
+    text-align:center;
+    color:#777;
+}
+
+/* ================= GOOGLE BUTTON ================= */
+
+.google-btn{
+    width:100%;
+    padding:15px;
+
+    border-radius:50px;
+    border:1px solid #ddd;
+
+    background:white;
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+}
+
+.google-btn:hover{
+    background:#f5f5f5;
+}
+
+/* ================= SIGN IN LINK ================= */
+
+.signin-text{
+    text-align:center;
+    margin-top:18px;
+    color:#666;
+}
+
+.signin-text a{
+    color:#786a56;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.signin-text a:hover{
+    text-decoration:underline;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1000px){
+
+    .home-btn-auth {
+        top: 25px;
+        left: 25px;
+    }
+
+    .signup-page{
+        flex-direction:column;
+        overflow-y:auto;
+        height:auto;
+        min-height:100vh;
+    }
+
+    .signup-left{
+        width:100%;
+        padding:60px 40px;
+        text-align:center;
+        align-items:center;
+    }
+
+    .signup-left h1{
+        font-size:48px;
+    }
+
+    .signup-left p{
+        max-width:600px;
+    }
+
+    .signup-right{
+        width:100%;
+        padding:40px 20px;
+    }
+
+    .signup-card{
+        max-width:500px;
+        max-height:none;
+        overflow:visible;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .home-btn-auth {
+        top: 20px;
+        left: 20px;
+        width: 36px;
+        height: 36px;
+    }
+
+    .signup-left{
+        padding:40px 25px;
+    }
+
+    .signup-left h1{
+        font-size:38px;
+    }
+
+    .signup-left p{
+        font-size:17px;
+    }
+
+    .signup-card{
+        padding:25px;
+    }
+
+    .brand h2{
+        font-size:30px;
+    }
+
+}
+.google-btn{
+    width:100%;
+    height:55px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+
+    background:#fff;
+
+    border:1px solid #ddd;
+    border-radius:50px;
+
+    font-size:16px;
+    font-weight:500;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.google-btn:hover{
+    background:#f7f7f7;
+    border-color:#ccc;
+}
+
+.google-icon{
+    font-size:24px;
+}

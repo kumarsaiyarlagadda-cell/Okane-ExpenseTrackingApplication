@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Unified Editorial Stone & Obsidian Palette — Calm, Muted, Zero Bright Colors */
+  --bg-primary: #f6f5f2;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-subtle: #f0eeea;
+  --bg-hover: #e7e4de;
+  --bg-glass: rgba(255, 255, 255, 0.92);
+
+  --border-color: #e4e1da;
+  --border-strong: #cec9bf;
+  --border-accent: #1e242b;
+
+  --text-primary: #171715;
+  --text-secondary: #52504a;
+  --text-muted: #7c7a72;
+  --text-inverse: #ffffff;
+
+  --brand-accent: #1e242b;
+  --brand-accent-hover: #313842;
+  --brand-accent-subtle: rgba(30, 36, 43, 0.06);
+
+  /* Muted taupe-bronze (replaces bright gold everywhere) */
+  --brand-gold: #786a56;
+  --brand-gold-hover: #5e5241;
+  --brand-gold-subtle: rgba(120, 106, 86, 0.10);
+
+  /* Restrained semantic colors */
+  --color-income: #2f5d4e;
+  --color-income-bg: rgba(47, 93, 78, 0.09);
+  --color-expense: #8e4a42;
+  --color-expense-bg: rgba(142, 74, 66, 0.09);
+  --color-warning: #8a6a3e;
+  --color-warning-bg: rgba(138, 106, 62, 0.10);
+  --color-info: #465b6b;
+  --color-info-bg: rgba(70, 91, 107, 0.09);
+
+  /* Shared chart tokens */
+  --chart-grid: #e9e6df;
+  --chart-axis: #7c7a72;
+  --chart-income: #2f5d4e;
+  --chart-expense: #786a56;
+
+  /* Crisp soft elevation */
+  --shadow-sm: 0 1px 2px rgba(23, 23, 21, 0.04);
+  --shadow-md: 0 8px 24px rgba(23, 23, 21, 0.05);
+  --shadow-lg: 0 20px 48px rgba(23, 23, 21, 0.10);
+  --shadow-gold: 0 6px 18px rgba(30, 36, 43, 0.14);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-jakarta: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-dm: 'DM Sans', 'Inter', sans-serif;
+  --font-geist: 'Geist', 'Inter', sans-serif;
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-jakarta);
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark Theme Overrides */
+[data-theme="dark"] {
+  --bg-primary: #101110;
+  --bg-surface: #171817;
+  --bg-card: #171817;
+  --bg-subtle: #1f211f;
+  --bg-hover: #282a28;
+  --bg-glass: rgba(23, 24, 23, 0.92);
+
+  --border-color: #2a2c29;
+  --border-strong: #3c3f3b;
+  --border-accent: #e8e6e0;
+
+  --text-primary: #eceae4;
+  --text-secondary: #b0aea6;
+  --text-muted: #84827a;
+  --text-inverse: #121312;
+
+  --brand-accent: #eceae4;
+  --brand-accent-hover: #ffffff;
+  --brand-accent-subtle: rgba(236, 234, 228, 0.09);
+
+  --brand-gold: #a99a82;
+  --brand-gold-hover: #c4b59c;
+  --brand-gold-subtle: rgba(169, 154, 130, 0.14);
+
+  --color-income: #6fa18e;
+  --color-income-bg: rgba(111, 161, 142, 0.15);
+  --color-expense: #c27f77;
+  --color-expense-bg: rgba(194, 127, 119, 0.15);
+  --color-warning: #bda274;
+  --color-warning-bg: rgba(189, 162, 116, 0.15);
+  --color-info: #839cb0;
+  --color-info-bg: rgba(131, 156, 176, 0.15);
+
+  --chart-grid: #272926;
+  --chart-axis: #8c8a82;
+  --chart-income: #6fa18e;
+  --chart-expense: #a99a82;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.45);
+  --shadow-gold: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Reset & Global Elements */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-width: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#root {
+  min-width: 0;
+  min-height: 100vh;
+}
+
+/* Tabular numerals for aligned financial numbers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.28s var(--transition-normal) forwards;
+}
+
+/* Skeleton Loading Helpers */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--bg-hover) 50%, var(--bg-subtle) 75%);
+  background-size: 200% 100%;
+  animation: pulseGlow 1.5s infinite ease-in-out;
+  border-radius: var(--radius-sm);
+}
+
+/* Compact Mode support */
+[data-compact="true"] .finance-table td {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+[data-compact="true"] .ov-panel,
+[data-compact="true"] .ov-hero,
+[data-compact="true"] .table-card {
+  padding: 16px 18px;
+}
+[data-compact="true"] .ov-card {
+  padding: 14px 16px;
+}

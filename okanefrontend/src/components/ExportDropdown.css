@@ -1,0 +1,273 @@
+/* ============================================================
+   ExportDropdown.css — export button, dropdown menu, toast
+   Warm parchment theme matching the rest of OKANE
+   ============================================================ */
+
+/* ── Wrapper (position anchor) ─────────────────────────────── */
+.exp-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+/* ── Trigger button tweaks ──────────────────────────────────── */
+.exp-trigger {
+  gap: 5px;
+  user-select: none;
+}
+
+.exp-trigger-open {
+  background-color: var(--bg-hover, #f0ece5) !important;
+  border-color: var(--border-strong, #cbc5bc) !important;
+}
+
+.exp-chevron {
+  transition: transform 0.18s ease;
+  color: var(--text-muted, #9a968d);
+  margin-left: 1px;
+}
+
+.exp-chevron-open {
+  transform: rotate(180deg);
+}
+
+/* ── Dropdown panel ─────────────────────────────────────────── */
+.exp-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 4000;
+  width: 288px;
+  background: #ffffff;
+  border: 1px solid #e6e1d8;
+  border-radius: 14px;
+  box-shadow:
+    0 4px 6px rgba(23, 23, 23, 0.04),
+    0 12px 32px rgba(23, 23, 23, 0.10),
+    0 1px 2px rgba(23, 23, 23, 0.06);
+  overflow: hidden;
+  animation: expDropIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: top right;
+}
+
+@keyframes expDropIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── Dropdown header ────────────────────────────────────────── */
+.exp-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 14px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #9a968d;
+  border-bottom: 1px solid #f0ece5;
+}
+
+/* ── Option list ────────────────────────────────────────────── */
+.exp-option-list {
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  gap: 2px;
+}
+
+/* ── Single option ──────────────────────────────────────────── */
+.exp-option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 9px 10px;
+  border: none;
+  background: transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.11s ease;
+  text-align: left;
+}
+
+.exp-option:hover:not(:disabled) {
+  background: #f6f3ec;
+}
+
+.exp-option:active:not(:disabled) {
+  background: #ede9e1;
+}
+
+.exp-option:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.exp-option-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.exp-option-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.exp-option-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #171717;
+  line-height: 1.2;
+}
+
+.exp-option-sub {
+  font-size: 11px;
+  color: #9a968d;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.exp-option-dl {
+  color: #c0bab1;
+  flex-shrink: 0;
+  transition: color 0.11s;
+}
+
+.exp-option:hover .exp-option-dl {
+  color: #8b7355;
+}
+
+/* ── Spinner ────────────────────────────────────────────────── */
+.exp-spin {
+  animation: expSpin 0.7s linear infinite;
+}
+
+@keyframes expSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Toast notification ─────────────────────────────────────── */
+.exp-toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  max-width: 360px;
+  box-shadow:
+    0 4px 6px rgba(23, 23, 23, 0.05),
+    0 10px 28px rgba(23, 23, 23, 0.12);
+  animation: expToastIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid transparent;
+}
+
+@keyframes expToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* success */
+.exp-toast-success {
+  background: #f0faf2;
+  border-color: #a8d5b0;
+  color: #1e5e2a;
+}
+
+.exp-toast-success .exp-toast-icon {
+  color: #2f5d4e;
+}
+
+/* error */
+.exp-toast-error {
+  background: #fef2f2;
+  border-color: #f5b8b8;
+  color: #922020;
+}
+
+.exp-toast-error .exp-toast-icon {
+  color: #8e4a42;
+}
+
+/* loading */
+.exp-toast-loading {
+  background: #fff;
+  border-color: #e6e1d8;
+  color: #555;
+}
+
+.exp-toast-loading .exp-toast-icon {
+  color: #786a56;
+}
+
+.exp-toast-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.exp-toast-msg {
+  flex: 1;
+  line-height: 1.35;
+}
+
+.exp-toast-close {
+  background: none;
+  border: none;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.5;
+  padding: 0 0 0 4px;
+  flex-shrink: 0;
+  transition: opacity 0.1s;
+}
+
+.exp-toast-close:hover {
+  opacity: 1;
+}
+
+/* ── Mobile ─────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .exp-dropdown {
+    right: -8px;
+    width: 270px;
+  }
+
+  .exp-toast {
+    bottom: 16px;
+    right: 12px;
+    left: 12px;
+    max-width: none;
+    font-size: 12.5px;
+  }
+}

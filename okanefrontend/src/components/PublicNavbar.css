@@ -1,0 +1,301 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap");
+
+.public-navbar {
+  width: 100%;
+  height: 76px;
+  background: rgba(250, 248, 245, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(120, 106, 86, 0.18);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.nav-container {
+  width: min(100% - 48px, 1280px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Brand */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+}
+
+.nav-logo {
+  width: 36px;
+  height: 36px;
+  margin-right: -8px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(120, 106, 86, 0.3));
+}
+
+.nav-brand-title {
+  font-family: "DM Serif Display", serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: #171717;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  transform: translateY(-2px);
+}
+
+/* Nav Menu & Animated Line Motion */
+.nav-menu {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-link-item {
+  position: relative;
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 500;
+  color: #555;
+  text-decoration: none;
+  padding: 10px 0;
+  transition: color 0.3s ease;
+}
+
+/* Underline Motion Line */
+.nav-link-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #786a56 0%, #d8d2c7 50%, #5e5241 100%);
+  box-shadow: 0 2px 8px rgba(120, 106, 86, 0.5);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
+}
+
+.nav-link-item:hover {
+  color: #171717;
+}
+
+.nav-link-item:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ACTIVE STATE: Holds the line persistently on the current page */
+.nav-link-item.active {
+  color: #5e5241;
+  font-weight: 700;
+}
+
+.nav-link-item.active::after {
+  transform: scaleX(1) !important;
+  transform-origin: left !important;
+  background: linear-gradient(90deg, #786a56 0%, #8b7d68 100%);
+  height: 3.5px;
+  box-shadow: 0 2px 10px rgba(120, 106, 86, 0.6);
+}
+
+/* Action Buttons - Luxury Theme */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-btn-signin {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #171717;
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: 1px solid #786a56;
+  background: #faf8f5;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.nav-btn-signin:hover {
+  background: rgba(120, 106, 86, 0.12);
+  color: #171717;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(120, 106, 86, 0.2);
+}
+
+.nav-btn-signup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #171717;
+  padding: 11px 24px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #786a56 0%, #8b7d68 50%, #5e5241 100%);
+  background-size: 200% 200%;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(120, 106, 86, 0.35);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.nav-btn-signup:hover {
+  background-position: 100% 0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(120, 106, 86, 0.5);
+}
+
+.nav-btn-signup svg {
+  transition: transform 0.2s ease;
+}
+
+.nav-btn-signup:hover svg {
+  transform: translateX(3px);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .nav-container {
+    width: min(100% - 32px, 1280px);
+  }
+  
+  .nav-links {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 860px) {
+  .nav-links {
+    gap: 24px;
+  }
+  .nav-link-item {
+    font-size: 14.5px;
+  }
+  
+  .nav-btn-signin,
+  .nav-btn-signup {
+    font-size: 13.5px;
+    padding: 9px 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .public-navbar {
+    height: 70px;
+  }
+  
+  .nav-container {
+    width: min(100% - 24px, 1280px);
+  }
+  
+  .nav-brand-title {
+    font-size: 24px;
+  }
+  
+  .nav-logo {
+    width: 32px;
+    height: 32px;
+    margin-right: -7px;
+  }
+  
+  .nav-links {
+    gap: 20px;
+  }
+  
+  .nav-link-item {
+    font-size: 13.5px;
+  }
+  
+  .nav-actions {
+    gap: 12px;
+  }
+  
+  .nav-btn-signin,
+  .nav-btn-signup {
+    font-size: 13px;
+    padding: 8px 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-menu {
+    display: none;
+  }
+  
+  .nav-container {
+    width: min(100% - 20px, 1280px);
+  }
+  
+  .nav-brand-title {
+    font-size: 22px;
+  }
+  
+  .nav-logo {
+    width: 30px;
+    height: 30px;
+    margin-right: -6px;
+  }
+  
+  .nav-actions {
+    gap: 10px;
+  }
+  
+  .nav-btn-signin {
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+  
+  .nav-btn-signup {
+    padding: 8px 14px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .public-navbar {
+    height: 64px;
+  }
+  
+  .nav-brand-title {
+    font-size: 20px;
+  }
+  
+  .nav-logo {
+    width: 28px;
+    height: 28px;
+    margin-right: -6px;
+  }
+  
+  .nav-btn-signin {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  
+  .nav-btn-signup {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+}

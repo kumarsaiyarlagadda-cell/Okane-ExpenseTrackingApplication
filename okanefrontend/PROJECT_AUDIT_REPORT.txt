@@ -1,0 +1,17 @@
+Okane notification audit
+
+Supported types and triggers
+
+INCOME_RECEIVED: created after a new income transaction.
+EXPENSE_ADDED: created after a new expense transaction.
+BUDGET_WARNING: created at 75% and 90% of a monthly budget.
+BUDGET_EXCEEDED: created at 100% or more of a monthly budget.
+GOAL_PROGRESS: created when a goal crosses 25%, 50%, or 75%.
+GOAL_DEADLINE: created within seven days of an unfinished goal deadline.
+RECURRING_PAYMENT: created one day before an active recurring payment.
+MONTHLY_SUMMARY: created on the first day of a month for the previous month.
+SAVINGS_MILESTONE: created when a goal reaches 100%.
+SECURITY_ALERT: created on password changes and successful sign-ins.
+SYNC_STATUS: created when the existing dashboard Sync action completes.
+
+The backend refresh scheduler and the bell refresh endpoint are both dedupe-safe. Every read, count, mark, and delete query is scoped to the authenticated user. The frontend requests at most 50 records and polls lightly instead of adding a new real-time transport.

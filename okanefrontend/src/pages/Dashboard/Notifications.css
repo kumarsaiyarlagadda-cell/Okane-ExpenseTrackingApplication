@@ -1,0 +1,33 @@
+.notifications-page { width: 100%; max-width: 820px; min-width: 0; }
+.notifications-toolbar { display: flex; justify-content: space-between; align-items: end; margin-bottom: 18px; }
+.notifications-eyebrow { color: #b3aaa0; font-size: 10px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; }
+.notifications-toolbar h2 { margin: 4px 0 0; font-family: "DM Serif Display", serif; font-size: 24px; font-weight: 400; color: #171717; }
+.notifications-mark { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: #665a48; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.notifications-list { background: #fff; border: 1px solid #ece7df; border-radius: 12px; overflow: hidden; }
+.notifications-row { display: flex; align-items: start; justify-content: space-between; gap: 16px; padding: 18px 20px; border-bottom: 1px solid #f0ede7; }
+.notifications-row:last-child { border-bottom: 0; }
+.notifications-row.is-read { opacity: .58; }
+.notifications-row-copy strong { color: #171717; font-size: 14px; }
+.notifications-row-copy p { margin: 5px 0; color: #666; font-size: 13px; line-height: 1.45; }
+.notifications-row-copy small { color: #aaa198; font-size: 11px; }
+.notifications-delete { border: 0; background: transparent; color: #aaa198; cursor: pointer; padding: 4px; }
+.notifications-delete:hover { color: #c05b50; }
+.notifications-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 60px 20px; color: #aaa198; text-align: center; }
+.notifications-empty strong { color: #555; font-size: 14px; }
+.notifications-empty span { font-size: 12px; }
+
+@media (max-width: 600px) {
+  .notifications-toolbar { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .notifications-mark { min-height: 44px; }
+  .notifications-row { gap: 8px; padding: 14px 12px; }
+  .notifications-row-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .notifications-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+}

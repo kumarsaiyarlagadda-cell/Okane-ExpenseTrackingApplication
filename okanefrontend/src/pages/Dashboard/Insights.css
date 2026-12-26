@@ -1,0 +1,357 @@
+/* ============================================================
+   Insights.css — Financial Insights page
+   Warm parchment theme matching the rest of OKANE
+   ============================================================ */
+
+.ins-root {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── KPI strip ──────────────────────────────────────────────── */
+.ins-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ins-kpi-card {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e6e1d8;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.ins-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(23, 23, 23, 0.06);
+}
+
+.ins-kpi-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ins-kpi-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ins-kpi-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #b0aba3;
+  overflow-wrap: anywhere;
+}
+
+.ins-kpi-value {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.ins-kpi-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: #9a968d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Main layout ────────────────────────────────────────────── */
+.ins-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ── Insight cards column ───────────────────────────────────── */
+.ins-cards-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ins-section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px;
+}
+
+.ins-lightbulb {
+  color: #786a56;
+  flex-shrink: 0;
+}
+
+.ins-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #171717;
+}
+
+.ins-section-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: #9a968d;
+  margin-left: auto;
+}
+
+.ins-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 200px;
+  background: #fff;
+  border: 1px solid #e6e1d8;
+  border-radius: 14px;
+  color: #b8b4ad;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ins-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ins-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #e6e1d8;
+  border-left: 4px solid #786a56;
+  border-radius: 12px;
+  padding: 14px 16px;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.ins-card:hover {
+  box-shadow: 0 4px 16px rgba(23, 23, 23, 0.06);
+  transform: translateX(2px);
+}
+
+.ins-card-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.ins-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ins-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.3;
+}
+
+.ins-card-text {
+  font-size: 12px;
+  font-weight: 400;
+  color: #6a6660;
+  line-height: 1.5;
+}
+
+.ins-card-badge {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 99px;
+  padding: 3px 9px;
+  white-space: nowrap;
+  align-self: flex-start;
+  margin-top: 1px;
+}
+
+/* ── Charts column ──────────────────────────────────────────── */
+.ins-charts-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ins-panel {
+  background: #fff;
+  border: 1px solid #e6e1d8;
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.ins-panel-header {
+  margin-bottom: 14px;
+}
+
+.ins-panel-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #b8b4ad;
+  margin-bottom: 2px;
+}
+
+.ins-panel-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #171717;
+}
+
+/* chart legend */
+.ins-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #9a968d;
+}
+
+.ins-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 4px;
+}
+
+/* ── Donut + category list ──────────────────────────────────── */
+.ins-donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ins-cat-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.ins-cat-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+
+.ins-cat-pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ins-cat-name {
+  flex: 1;
+  font-weight: 600;
+  color: #444;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ins-cat-pct {
+  font-weight: 700;
+  color: #bbb;
+  min-width: 26px;
+  text-align: right;
+}
+
+.ins-cat-amt {
+  font-weight: 800;
+  color: #171717;
+  min-width: 44px;
+  text-align: right;
+}
+
+/* ── Savings bar chart ──────────────────────────────────────── */
+.ins-savings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ins-sav-row {
+  display: grid;
+  grid-template-columns: 26px 1fr 56px;
+  align-items: center;
+  gap: 8px;
+}
+
+.ins-sav-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #9a968d;
+  text-align: right;
+}
+
+.ins-sav-track {
+  height: 5px;
+  background: #f0ede7;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.ins-sav-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.5s ease;
+}
+
+.ins-sav-val {
+  font-size: 10px;
+  font-weight: 800;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1180px) {
+  .ins-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .ins-layout   { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .ins-kpi-grid    { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ins-kpi-card    { padding: 14px 14px; gap: 10px; }
+  .ins-kpi-value   { font-size: 18px; }
+  .ins-donut-wrap  { flex-direction: column; }
+  .ins-card        { padding: 12px 13px; }
+}

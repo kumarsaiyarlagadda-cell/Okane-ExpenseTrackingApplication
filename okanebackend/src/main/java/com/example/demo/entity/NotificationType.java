@@ -1,0 +1,15 @@
+package com.example.demo.entity;
+
+public enum NotificationType {
+    INCOME_RECEIVED,
+    EXPENSE_ADDED,
+    BUDGET_WARNING,
+    BUDGET_EXCEEDED,
+    GOAL_PROGRESS,
+    GOAL_DEADLINE,
+    RECURRING_PAYMENT,
+    MONTHLY_SUMMARY,
+    SAVINGS_MILESTONE,
+    SECURITY_ALERT,
+    SYNC_STATUS
+}
