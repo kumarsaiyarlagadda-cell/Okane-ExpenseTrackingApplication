@@ -97,25 +97,25 @@ Review `migration.sql` before applying it manually. Hibernate schema update is a
 ## Application Screenshots
 
 ### 1. Landing Page
-![Landing Page](docs/screenshots/Landing%20Page.png)
+![Landing Page](./docs/screenshots/Landing%20Page.png)
 
 ### 2. User Dashboard
-![User Dashboard](docs/screenshots/User%20DashBoard.png)
+![User Dashboard](./docs/screenshots/User%20DashBoard.png)
 
 ### 3. Expenses and Income
-![Expenses and Income](docs/screenshots/Expenses%20and%20income.png)
+![Expenses and Income](./docs/screenshots/Expenses%20and%20income.png)
 
 ### 4. Analytics and Reports
-![Analytics and Reports](docs/screenshots/Analytics%20and%20Reports.png)
+![Analytics and Reports](./docs/screenshots/Analytics%20and%20Reports.png)
 
 ### 5. Spendings
-![Spendings](docs/screenshots/Spendings.png)
+![Spendings](./docs/screenshots/Spendings.png)
 
 ### 6. Features
-![Features](docs/screenshots/Features.png)
+![Features](./docs/screenshots/Features.png)
 
 ### 7. Application Logo
-![Application Logo](docs/screenshots/Logo.png)
+![Application Logo](./docs/screenshots/Logo.png)
 ## Application Demo
 
 See the application demo included in the repository.
